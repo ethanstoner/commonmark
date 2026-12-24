@@ -69,7 +69,7 @@ final class CloseBracketParser implements InlineParserInterface, EnvironmentAwar
         // Check to see if we have a link/image
 
         // Inline link?
-        if ($result = $this->tryParseInlineLinkAndTitle($cursor)) {
+        if ($result = self::tryParseInlineLinkAndTitle($cursor)) {
             $link = $result;
         } elseif ($link = $this->tryParseReference($cursor, $inlineContext->getReferenceMap(), $opener, $startPos)) {
             $reference = $link;
@@ -126,9 +126,11 @@ final class CloseBracketParser implements InlineParserInterface, EnvironmentAwar
     }
 
     /**
+     * @internal
+     *
      * @return array<string, string>|null
      */
-    private function tryParseInlineLinkAndTitle(Cursor $cursor): ?array
+    public static function tryParseInlineLinkAndTitle(Cursor $cursor): ?array
     {
         if ($cursor->getCurrentCharacter() !== '(') {
             return null;

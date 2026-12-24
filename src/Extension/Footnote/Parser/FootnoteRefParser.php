@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace League\CommonMark\Extension\Footnote\Parser;
 
+use League\CommonMark\Extension\CommonMark\Parser\Inline\CloseBracketParser;
 use League\CommonMark\Extension\Footnote\Node\FootnoteRef;
 use League\CommonMark\Parser\Inline\InlineParserInterface;
 use League\CommonMark\Parser\Inline\InlineParserMatch;
@@ -33,7 +34,16 @@ final class FootnoteRefParser implements InlineParserInterface, ConfigurationAwa
 
     public function parse(InlineParserContext $inlineContext): bool
     {
-        $inlineContext->getCursor()->advanceBy($inlineContext->getFullMatchLength());
+        $cursor        = $inlineContext->getCursor();
+        $previousState = $cursor->saveState();
+        $cursor->advanceBy($inlineContext->getFullMatchLength());
+
+        // Inline links like `[^8.1](https://www.php.net)` take precedence, as in cmark-gfm
+        if (CloseBracketParser::tryParseInlineLinkAndTitle($cursor) !== null) {
+            $cursor->restoreState($previousState);
+
+            return false;
+        }
 
         [$label] = $inlineContext->getSubMatches();
         $inlineContext->getContainer()->appendChild(new FootnoteRef($this->createReference($label)));

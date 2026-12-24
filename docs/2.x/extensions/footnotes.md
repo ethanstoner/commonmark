@@ -65,6 +65,8 @@ A definition starts with the label in brackets, followed by a colon and the text
 
 Labels are matched regardless of letter case, so `[^Note]` refers to `[^note]:`. If a label is defined more than once, only the first definition is used.
 
+A reference directly followed by a link destination in parentheses is a link instead, so `[^8.1](https://www.php.net)` is a link with the text `^8.1`.
+
 A note can have several paragraphs, or contain other blocks such as lists. Put a blank line before each one and indent it by four spaces more than the definition:
 
 ```markdown

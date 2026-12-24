@@ -6,6 +6,9 @@ Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) princi
 
 ## [Unreleased][unreleased]
 
+### Fixed
+- Fixed inline links whose text starts with `^` and has no spaces, such as `[^8.1](https://www.php.net)`, being parsed as a footnote reference when the footnote extension is enabled; now they are links, as on GitHub, even if a footnote with that label exists
+
 ## [2.11.4] - 2026-12-24
 
 ### Changed
