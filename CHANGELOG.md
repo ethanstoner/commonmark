@@ -6,6 +6,9 @@ Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) princi
 
 ## [Unreleased][unreleased]
 
+### Fixed
+- Fixed headings that span several lines having the words on either side of a line break joined together in their table of contents entry and permalink; a heading of `Hello`, `world` and `===` is now listed as `Hello world` instead of `Helloworld`, and its slug is `hello-world` instead of `helloworld`
+
 ## [2.11.4] - 2026-12-24
 
 ### Changed
